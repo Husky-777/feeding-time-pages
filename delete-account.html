@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>账号注销与数据删除 - 喂奶时间 (Milk &amp; Nap Journal)</title>
+  <style>
+    :root {
+      --app-bg: #f6f2e9;
+      --paper-bg: #fffdf8;
+      --paper-subtle: #f3ede1;
+      --ink: #3b2e26;
+      --ink-soft: #6d5c50;
+      --ink-muted: #9e8e80;
+      --accent-butter: #ffc857;
+      --accent-butter-soft: #fff4d6;
+      --danger: #c94646;
+      --danger-soft: #fff3f2;
+      --border-hand: rgba(74, 57, 45, 0.14);
+      --shadow-card: 0 10px 28px rgba(82, 62, 46, 0.07), 0 2px 6px rgba(82, 62, 46, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 64px;
+      font-family: "SF Pro Rounded", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--app-bg);
+      background-image: radial-gradient(rgba(130, 108, 90, 0.12) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--accent-butter);
+      border: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+    .brand-title { font-size: 20px; font-weight: 900; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-pill {
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: var(--paper-bg);
+      border: 1.5px solid var(--border-hand);
+    }
+    .nav-pill.active {
+      background: var(--danger-soft);
+      border-color: rgba(201, 70, 70, 0.45);
+      color: var(--danger);
+    }
+    .paper-sheet {
+      background: var(--paper-bg);
+      border: 1.5px solid var(--border-hand);
+      border-radius: 26px;
+      box-shadow: var(--shadow-card);
+      padding: 32px 28px;
+    }
+    @media (max-width: 600px) { .paper-sheet { padding: 24px 18px; } }
+    .badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(201, 70, 70, 0.25);
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; font-weight: 900; }
+    .meta { font-size: 13px; color: var(--ink-muted); margin-bottom: 20px; }
+    .warn-box {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--danger-soft);
+      border: 1.5px dashed rgba(201, 70, 70, 0.35);
+      color: #6b2b2b;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      margin: 24px 0 10px;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ink-soft);
+      font-size: 14.5px;
+    }
+    .step-list li { margin-bottom: 6px; }
+    .form-card {
+      margin-top: 14px;
+      padding: 20px;
+      border-radius: 20px;
+      background: #fffaf2;
+      border: 1.5px solid var(--border-hand);
+    }
+    .form-row { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(74, 57, 45, 0.2);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    textarea { min-height: 82px; resize: vertical; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 14px 0 18px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .check-row input { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--danger); }
+    .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .danger-btn {
+      padding: 11px 22px;
+      border-radius: 14px;
+      border: 2px solid #8f2a2a;
+      background: var(--danger);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14.5px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #8f2a2a;
+    }
+    .danger-btn:active { transform: translateY(1px); }
+    .mail-note { font-size: 13px; color: var(--ink-muted); }
+    .mail-note a { color: var(--ink); font-weight: 700; }
+    .success-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #e6f5ec;
+      border: 1.5px solid #73b891;
+      color: #21573a;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    footer a { color: var(--ink-soft); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <div class="brand-icon">🍼</div>
+        <div>
+          <div class="brand-title">喂奶时间</div>
+          <div class="brand-sub">Milk &amp; Nap Journal · Account Deletion</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-pill" href="./support.html">技术支持与帮助</a>
+        <a class="nav-pill" href="./terms.html">用户协议</a>
+        <a class="nav-pill" href="./privacy.html">隐私政策</a>
+        <a class="nav-pill active" href="./delete-account.html">账号注销</a>
+      </nav>
+    </header>
+
+    <main class="paper-sheet">
+      <span class="badge">自主可控 · 永久删除不可恢复</span>
+      <h1>「喂奶时间」账号注销与数据删除入口</h1>
+      <div class="meta">适用产品：喂奶时间（iOS / iPadOS / Apple Watch / 微信小程序） · 运营主体：杭州布叽传媒科技有限公司</div>
+
+      <div class="warn-box">
+        <strong>注销前请知悉：</strong>账号一旦注销成功，您的第三方登录绑定（微信 / Apple ID）、家庭同步关系、云端记录以及关联数据将被<strong>永久删除且无法找回</strong>。如您仍有生效中的 App Store 自动续费 Pro 会员，注销账号不会自动取消苹果订阅，请先前往 iPhone <strong>「设置 → Apple 账号 → 订阅」</strong> 中取消自动续费。
+      </div>
+
+      <h2>方式一：在「喂奶时间」App 内一键自助注销（推荐，立即生效）</h2>
+      <ol class="step-list">
+        <li>打开「喂奶时间」App，点击右上角 <strong>「设置」</strong>（齿轮图标）；</li>
+        <li>点击顶部 <strong>「账号与云同步」</strong>（或直接滑至设置页最底部点击 <strong>「注销账号」</strong>）；</li>
+        <li>点击底部红色 <strong>「注销账号」</strong> 按钮进入确认页；</li>
+        <li>核对注销影响说明，勾选确认知情后点击 <strong>「确认永久注销」</strong>，系统将立即清除全部账号绑定与数据。</li>
+      </ol>
+
+      <h2>方式二：网页端提交人工注销申请（适用于已卸载 App 的用户）</h2>
+      <p style="font-size:14px;color:var(--ink-soft);margin:0 0 10px;">
+        如果您已卸载 App 或无法登录原设备，可填写下方表单提交注销申请。我们将在核验账号归属后的 <strong>15 个工作日内</strong> 永久删除您的全部云端账号标识与同步数据，并通过邮件回复确认结果。
+      </p>
+
+      <div class="form-card">
+        <form id="deleteForm">
+          <div class="form-row">
+            <label for="provider">需注销的账号类型 / Account Type</label>
+            <select id="provider" required>
+              <option value="微信登录账号">微信登录账号（App / 微信小程序）</option>
+              <option value="Apple ID 登录账号">通过 Apple 登录账号（Sign in with Apple）</option>
+              <option value="微信 + Apple ID 双绑定账号">微信 + Apple ID 双绑定账号</option>
+              <option value="仅本地数据咨询">仅本地游客数据清理咨询</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="email">您的联系邮箱（用于接收核验与完成通知）/ Contact Email</label>
+            <input type="email" id="email" placeholder="name@example.com" required />
+          </div>
+          <div class="form-row">
+            <label for="nickname">应用内昵称或宝宝小名（选填，便于快速定位）/ Nickname or Baby Name</label>
+            <input type="text" id="nickname" placeholder="例如：小糯米妈妈" />
+          </div>
+          <div class="form-row">
+            <label for="reason">补充说明（选填）/ Additional Note</label>
+            <textarea id="reason" placeholder="如需说明其他绑定信息或注销原因可填写于此……"></textarea>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="agreeCheck" required />
+            <span>我已知悉并确认：提交注销核验通过后，该账号下的绑定关系与全部云端同步数据将被永久删除且无法恢复。</span>
+          </label>
+          <div class="btn-row">
+            <button type="submit" class="danger-btn">提交账号注销申请</button>
+            <span class="mail-note">或直接发送注销邮件至 <a href="mailto:teslawang9@gmail.com">teslawang9@gmail.com</a></span>
+          </div>
+          <div id="successBanner" class="success-banner">
+            ✅ 已为您生成标准《账号注销申请》邮件草稿！如未自动唤起邮件客户端，请直接发送邮件至 teslawang9@gmail.com（主题注明「喂奶时间账号注销申请」），我们将在 15 个工作日内完成处理并回复确认。
+          </div>
+        </form>
+      </div>
+
+      <h2>三、数据删除范围与留存说明</h2>
+      <ul class="step-list">
+        <li><strong>立即永久删除的数据：</strong>账号唯一标识（微信 UnionID / Apple 用户标识符）、自定义头像与称呼、家庭共享成员关系与邀请码、以及云端保存的喂养/睡眠/辅食/手账同步记录。</li>
+        <li><strong>设备本地数据：</strong>在 App 内自助注销会同步清空本机沙盒数据；若已卸载 App，iOS 系统已自动清除设备本地沙盒。</li>
+        <li><strong>数据留存政策：</strong>除法律法规另有强制要求外，我们不会在注销完成后保留任何可识别个人身份的备份数据。</li>
+      </ul>
+    </main>
+
+    <footer>
+      &copy; 2026 杭州布叽传媒科技有限公司 · 喂奶时间 (Milk &amp; Nap Journal) ·
+      <a href="./support.html">技术支持</a> ·
+      <a href="./terms.html">用户协议</a> ·
+      <a href="./privacy.html">隐私政策</a> ·
+      <a href="./delete-account.html">账号注销</a>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('deleteForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var provider = document.getElementById('provider').value;
+      var email = document.getElementById('email').value.trim();
+      var nickname = document.getElementById('nickname').value.trim() || '未填写';
+      var reason = document.getElementById('reason').value.trim() || '无';
+      var subject = encodeURIComponent('【喂奶时间账号注销申请】' + provider);
+      var body = encodeURIComponent(
+        '您好，我申请永久注销「喂奶时间」账号并删除全部关联数据：\n\n' +
+        '1. 账号类型：' + provider + '\n' +
+        '2. 联系邮箱：' + email + '\n' +
+        '3. 账号/宝宝昵称：' + nickname + '\n' +
+        '4. 补充说明：' + reason + '\n\n' +
+        '本人已确认知悉注销后全部数据将被永久删除且不可恢复。'
+      );
+      document.getElementById('successBanner').style.display = 'block';
+      window.location.href = 'mailto:teslawang9@gmail.com?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
