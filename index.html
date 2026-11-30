@@ -1,74 +1,185 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>喂奶时间 - 宝宝喂养睡眠手账</title>
+  <title>Feeding Time · 喂奶时间 — Cozy Baby Feeding &amp; Scrapbook Journal</title>
   <style>
+    :root {
+      --bg: #f6f2e9;
+      --card: #fffdf8;
+      --ink: #3b2e26;
+      --soft: #6d5c50;
+      --butter: #ffc857;
+      --border: rgba(74, 57, 45, 0.16);
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 24px 16px;
       font-family: "SF Pro Rounded", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f6f2e9;
+      background-color: var(--bg);
       background-image: radial-gradient(rgba(130, 108, 90, 0.12) 1.5px, transparent 1.5px);
       background-size: 20px 20px;
-      color: #3b2e26;
+      color: var(--ink);
     }
     .card {
-      max-width: 460px;
+      max-width: 560px;
       width: 100%;
-      background: #fffdf8;
-      border: 1.5px solid rgba(74, 57, 45, 0.16);
+      background: var(--card);
+      border: 1.5px solid var(--border);
       border-radius: 28px;
-      padding: 36px 28px;
+      padding: 28px 26px 32px;
       text-align: center;
       box-shadow: 0 14px 36px rgba(82, 62, 46, 0.08);
+    }
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .lang-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--soft);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #fff4d6;
+      border-color: var(--butter);
+      color: var(--ink);
     }
     .logo {
       width: 68px;
       height: 68px;
-      margin: 0 auto 16px;
+      margin: 0 auto 14px;
       border-radius: 22px;
-      background: #ffc857;
-      border: 2.5px solid #3b2e26;
-      box-shadow: 0 4px 0 #3b2e26;
+      background: var(--butter);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 34px;
     }
     h1 { margin: 0 0 6px; font-size: 26px; font-weight: 900; }
-    p { margin: 0 0 26px; color: #6d5c50; font-size: 14.5px; line-height: 1.6; }
-    .links { display: flex; flex-direction: column; gap: 12px; }
+    .sub { margin: 0 0 18px; color: var(--soft); font-size: 14.5px; line-height: 1.6; }
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0 0 22px;
+      text-align: left;
+    }
+    @media (max-width: 480px) { .highlights { grid-template-columns: 1fr; } }
+    .hi-item {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .hi-item span {
+      display: block;
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--soft);
+      margin-top: 2px;
+    }
+    .links { display: flex; flex-direction: column; gap: 11px; }
     a.btn {
       text-decoration: none;
       padding: 13px 20px;
       border-radius: 16px;
       font-weight: 800;
       font-size: 15px;
-      border: 2px solid #3b2e26;
-      box-shadow: 0 3px 0 #3b2e26;
-      color: #3b2e26;
-      background: #ffc857;
+      border: 2px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      color: var(--ink);
+      background: var(--butter);
     }
     a.btn.secondary { background: #ffffff; }
+    .foot {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #8f7f72;
+    }
+    [data-lang="zh"] { display: none; }
+    html.is-zh [data-lang="zh"] { display: block; }
+    html.is-zh [data-lang="en"] { display: none; }
+    span[data-lang="zh"] { display: none; }
+    html.is-zh span[data-lang="zh"] { display: inline; }
+    html.is-zh span[data-lang="en"] { display: none; }
   </style>
 </head>
 <body>
   <div class="card">
+    <div class="lang-bar">
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
+    </div>
     <div class="logo">🍼</div>
-    <h1>喂奶时间</h1>
-    <p>新手爸妈的暖心喂养睡眠与辅食排敏手账<br/>Milk &amp; Nap Journal for iOS</p>
+    <h1><span data-lang="en">Feeding Time</span><span data-lang="zh">喂奶时间</span></h1>
+    <p class="sub">
+      <span data-lang="en">A gentle, scrapbook-style baby feeding, sleep &amp; milestone journal for iPhone, iPhone Duo, iPad &amp; Apple Watch.</span>
+      <span data-lang="zh">专为新手爸妈打造的暖纸手账风宝宝喂养、睡眠与成长记录 App（支持 iPhone、iPhone Duo、iPad 与 Apple Watch）。</span>
+    </p>
+
+    <div class="highlights">
+      <div class="hi-item">🎙️ <span data-lang="en">Hands-Free Voice Log</span><span data-lang="zh">离线语音极速记奶</span>
+        <span data-lang="en">On-device recognition for feeds &amp; naps</span>
+        <span data-lang="zh">按住说话，自动识别时间与奶量</span>
+      </div>
+      <div class="hi-item">📖 <span data-lang="en">Monthly Scrapbook Books</span><span data-lang="zh">实体风月度手账本</span>
+        <span data-lang="en">100 covers, page curl &amp; 6 layout modes</span>
+        <span data-lang="zh">100 款装帧封面、仿真翻页与 6 套排版</span>
+      </div>
+      <div class="hi-item">✂️ <span data-lang="en">Photo Cutout Stickers</span><span data-lang="zh">拍照自动抠图贴纸</span>
+        <span data-lang="en">On-device background removal &amp; 100 papers</span>
+        <span data-lang="zh">离线主体抠图搭配 100 款精选底纸</span>
+      </div>
+      <div class="hi-item">🏝️ <span data-lang="en">Live Activities &amp; Sleep Sounds</span><span data-lang="zh">灵动岛倒计时 &amp; 哄睡音</span>
+        <span data-lang="en">Lock Screen avatars &amp; seamless white noise</span>
+        <span data-lang="zh">锁屏宝宝头像进度与无损白噪音</span>
+      </div>
+    </div>
+
     <div class="links">
-      <a class="btn" href="./support.html">进入技术支持与帮助中心</a>
-      <a class="btn secondary" href="./terms.html">阅读《用户协议》</a>
-      <a class="btn secondary" href="./privacy.html">阅读《隐私政策》</a>
-      <a class="btn secondary" href="./delete-account.html">账号注销与数据删除入口</a>
+      <a class="btn" href="./support.html"><span data-lang="en">Support &amp; Help Center</span><span data-lang="zh">进入技术支持与帮助中心</span></a>
+      <a class="btn secondary" href="./terms.html"><span data-lang="en">Terms of Use (EULA)</span><span data-lang="zh">阅读《用户协议》</span></a>
+      <a class="btn secondary" href="./privacy.html"><span data-lang="en">Privacy Policy</span><span data-lang="zh">阅读《隐私政策》</span></a>
+      <a class="btn secondary" href="./delete-account.html"><span data-lang="en">Account Deletion &amp; Data Removal</span><span data-lang="zh">账号注销与数据删除入口</span></a>
+    </div>
+    <div class="foot">
+      &copy; 2026 Hangzhou Buji Media Technology Co., Ltd. · <a href="mailto:wang@teslawraps.cn" style="color:inherit;">wang@teslawraps.cn</a>
     </div>
   </div>
+  <script>
+    function setLang(l) {
+      document.documentElement.classList.toggle('is-zh', l === 'zh');
+      document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('btn-zh').classList.toggle('active', l === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', l !== 'zh');
+      try { localStorage.setItem('ft_pages_lang', l); } catch (e) {}
+    }
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang');
+      var saved = null;
+      try { saved = localStorage.getItem('ft_pages_lang'); } catch (e) {}
+      var navZh = (navigator.language || '').toLowerCase().startsWith('zh');
+      setLang(q === 'zh' || q === 'en' ? q : (saved || (navZh ? 'zh' : 'en')));
+    })();
+  </script>
 </body>
 </html>

@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>隐私政策 - 喂奶时间 (Milk &amp; Nap Journal)</title>
+  <title>Privacy Policy · 隐私政策 — Feeding Time (喂奶时间)</title>
   <style>
     :root {
       --app-bg: #f6f2e9;
       --paper-bg: #fffdf8;
       --paper-card: #ffffff;
-      --paper-subtle: #f3ede1;
       --ink: #3b2e26;
       --ink-soft: #6d5c50;
       --ink-muted: #9e8e80;
@@ -17,7 +16,6 @@
       --accent-butter-soft: #fff4d6;
       --accent-milk: #ff9f6e;
       --accent-milk-soft: #ffefe5;
-      --accent-sage: #73b891;
       --accent-sage-soft: #e6f5ec;
       --border-hand: rgba(74, 57, 45, 0.14);
       --shadow-card: 0 10px 28px rgba(82, 62, 46, 0.07), 0 2px 6px rgba(82, 62, 46, 0.04);
@@ -33,10 +31,7 @@
       color: var(--ink);
       line-height: 1.75;
     }
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-    }
+    .container { max-width: 780px; margin: 0 auto; }
     .topbar {
       display: flex;
       align-items: center;
@@ -45,153 +40,73 @@
       gap: 12px;
       margin-bottom: 20px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
     .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: var(--accent-butter);
-      border: 2px solid var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      box-shadow: 0 3px 0 var(--ink);
+      width: 42px; height: 42px; border-radius: 14px; background: var(--accent-butter);
+      border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center;
+      font-size: 22px; box-shadow: 0 3px 0 var(--ink);
     }
-    .brand-title {
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 0.3px;
-    }
-    .brand-sub {
-      font-size: 12px;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-    .nav-links {
-      display: flex;
-      gap: 8px;
-    }
+    .brand-title { font-size: 20px; font-weight: 900; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .nav-pill {
-      text-decoration: none;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-soft);
-      background: var(--paper-bg);
+      text-decoration: none; padding: 7px 14px; border-radius: 999px; font-size: 13px;
+      font-weight: 700; color: var(--ink-soft); background: var(--paper-bg);
       border: 1.5px solid var(--border-hand);
     }
-    .nav-pill.active {
-      background: var(--accent-butter-soft);
-      border-color: var(--accent-butter);
-      color: var(--ink);
+    .nav-pill.active { background: var(--accent-butter-soft); border-color: var(--accent-butter); color: var(--ink); }
+    .lang-switch { display: inline-flex; gap: 4px; margin-left: 4px; }
+    .lang-btn {
+      border: 1.5px solid var(--border-hand); background: #fff; color: var(--ink-soft);
+      font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer;
     }
+    .lang-btn.active { background: var(--accent-butter-soft); border-color: var(--accent-butter); color: var(--ink); }
     .paper-sheet {
-      background: var(--paper-bg);
-      border: 1.5px solid var(--border-hand);
-      border-radius: 26px;
-      box-shadow: var(--shadow-card);
-      padding: 32px 28px;
+      background: var(--paper-bg); border: 1.5px solid var(--border-hand);
+      border-radius: 26px; box-shadow: var(--shadow-card); padding: 32px 28px;
     }
-    @media (max-width: 600px) {
-      .paper-sheet { padding: 24px 18px; }
-    }
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    @media (max-width: 600px) { .paper-sheet { padding: 24px 18px; } }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--accent-sage-soft);
-      color: #2f6f4e;
+      display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 11px;
+      border-radius: 999px; background: var(--accent-sage-soft); color: #2f6f4e;
     }
-    .badge.warm {
-      background: var(--accent-milk-soft);
-      color: #c25b28;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 26px;
-      font-weight: 900;
-    }
+    .badge.warm { background: var(--accent-milk-soft); color: #c25b28; }
+    h1 { margin: 0 0 8px; font-size: 26px; font-weight: 900; }
     .meta {
-      font-size: 13px;
-      color: var(--ink-muted);
-      margin-bottom: 24px;
-      padding-bottom: 18px;
-      border-bottom: 1.5px dashed var(--border-hand);
+      font-size: 13px; color: var(--ink-muted); margin-bottom: 24px;
+      padding-bottom: 18px; border-bottom: 1.5px dashed var(--border-hand);
     }
     .highlight-box {
-      background: var(--accent-butter-soft);
-      border: 1.5px solid rgba(255, 200, 87, 0.55);
-      border-radius: 18px;
-      padding: 16px 18px;
-      margin-bottom: 24px;
-      font-size: 14px;
-      color: var(--ink);
+      background: var(--accent-butter-soft); border: 1.5px solid rgba(255, 200, 87, 0.55);
+      border-radius: 18px; padding: 16px 18px; margin-bottom: 24px; font-size: 14px; color: var(--ink);
     }
     h2 {
-      font-size: 18px;
-      font-weight: 800;
-      margin: 28px 0 10px;
-      padding-left: 12px;
-      border-left: 4px solid var(--accent-milk);
+      font-size: 18px; font-weight: 800; margin: 28px 0 10px;
+      padding-left: 12px; border-left: 4px solid var(--accent-milk);
     }
-    p, li {
-      font-size: 15px;
-      color: var(--ink-soft);
-    }
-    ul {
-      padding-left: 20px;
-      margin: 8px 0 16px;
-    }
+    p, li { font-size: 15px; color: var(--ink-soft); }
+    ul { padding-left: 20px; margin: 8px 0 16px; }
     li { margin-bottom: 8px; }
     li strong { color: var(--ink); }
     .perm-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-      margin: 14px 0 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px; margin: 14px 0 18px;
     }
     .perm-card {
-      background: var(--paper-card);
-      border: 1.5px solid var(--border-hand);
-      border-radius: 16px;
-      padding: 14px 16px;
+      background: var(--paper-card); border: 1.5px solid var(--border-hand);
+      border-radius: 16px; padding: 14px 16px;
     }
-    .perm-card h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-      color: var(--ink);
-    }
-    .perm-card p {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.6;
-    }
-    footer {
-      text-align: center;
-      margin-top: 28px;
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-    footer a {
-      color: var(--ink-soft);
-      font-weight: 700;
-    }
+    .perm-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--ink); }
+    .perm-card p { margin: 0; font-size: 13.5px; line-height: 1.6; }
+    footer { text-align: center; margin-top: 28px; font-size: 13px; color: var(--ink-muted); }
+    footer a { color: var(--ink-soft); font-weight: 700; }
+    [data-lang="zh"] { display: none; }
+    html.is-zh [data-lang="zh"] { display: block; }
+    html.is-zh [data-lang="en"] { display: none; }
+    span[data-lang="zh"] { display: none; }
+    html.is-zh span[data-lang="zh"] { display: inline; }
+    html.is-zh span[data-lang="en"] { display: none; }
   </style>
 </head>
 <body>
@@ -200,95 +115,183 @@
       <a class="brand" href="./index.html">
         <div class="brand-icon">🍼</div>
         <div>
-          <div class="brand-title">喂奶时间</div>
-          <div class="brand-sub">Milk &amp; Nap Journal</div>
+          <div class="brand-title"><span data-lang="en">Feeding Time</span><span data-lang="zh">喂奶时间</span></div>
+          <div class="brand-sub"><span data-lang="en">Feeding Time · Privacy Policy</span><span data-lang="zh">Feeding Time · 隐私政策</span></div>
         </div>
       </a>
       <nav class="nav-links">
-        <a class="nav-pill" href="./support.html">技术支持与帮助</a>
-        <a class="nav-pill" href="./terms.html">用户协议</a>
-        <a class="nav-pill active" href="./privacy.html">隐私政策</a>
-        <a class="nav-pill" href="./delete-account.html">账号注销</a>
+        <a class="nav-pill" href="./support.html"><span data-lang="en">Support</span><span data-lang="zh">技术支持</span></a>
+        <a class="nav-pill" href="./terms.html"><span data-lang="en">Terms</span><span data-lang="zh">用户协议</span></a>
+        <a class="nav-pill active" href="./privacy.html"><span data-lang="en">Privacy</span><span data-lang="zh">隐私政策</span></a>
+        <a class="nav-pill" href="./delete-account.html"><span data-lang="en">Delete Account</span><span data-lang="zh">账号注销</span></a>
+        <span class="lang-switch">
+          <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
+        </span>
       </nav>
     </header>
 
-    <main class="paper-sheet">
+    <main class="paper-sheet" data-lang="en">
+      <div class="badge-row">
+        <span class="badge">Local-First Storage · No Forced Login</span>
+        <span class="badge warm">Zero Third-Party Ad Tracking</span>
+      </div>
+      <h1>Feeding Time Privacy Policy</h1>
+      <div class="meta">
+        Effective Date: November 25, 2026 &nbsp;|&nbsp; Last Updated: November 30, 2026<br/>
+        Operator: Hangzhou Buji Media Technology Co., Ltd.
+      </div>
+
+      <div class="highlight-box">
+        <strong>Core Privacy Commitment:</strong> Feeding Time ("the App") respects the intimate nature of your baby's daily records. The App is designed with a <strong>Local-First</strong> architecture—you can use all core journaling, voice logging, photo cutout stickers, white noise, and monthly scrapbook books without creating an account. If you optionally sign in with <strong>Sign in with Apple</strong> in Settings, we process only the minimum Apple user identifier needed to associate your optional account preference. We never sell your personal data or use third-party ad tracking.
+      </div>
+
+      <h2>1. Information You Create &amp; Process</h2>
+      <p>To provide feeding/sleep timelines, scrapbook creation, reminders, and optional account management, the App processes the following information locally on your device:</p>
+      <ul>
+        <li><strong>Baby Profile:</strong> Nickname, avatar image, gender, and birth date entered by you.</li>
+        <li><strong>Daily Care Logs:</strong> Breastfeeding, bottle volume, naps/night sleep, diapers, solids/snacks, baths, outdoor time, play, and vitamin check-ins.</li>
+        <li><strong>Scrapbook &amp; Monthly Books:</strong> Solids allergy status (safe / observing / allergic), photos captured or imported for cutout stickers, custom notes, and monthly book layouts.</li>
+        <li><strong>Optional Sign in with Apple:</strong> If you choose to sign in via Apple's AuthenticationServices, we receive only the anonymous Apple user identifier (and name/email only if you choose to share them on first sign-in) for account identification within the App.</li>
+      </ul>
+      <p>Without signing in, all records and photos remain strictly inside your device's local sandbox.</p>
+
+      <h2>2. Device Permissions &amp; On-Device Processing</h2>
+      <p>System permissions are requested only when you actively trigger a feature, and can be revoked anytime in iOS Settings:</p>
+      <div class="perm-grid">
+        <div class="perm-card">
+          <h3>🎙️ Microphone &amp; Speech</h3>
+          <p>Used only while you press and hold the Voice Log button to transcribe feeding/sleep notes on-device. Audio is never recorded in the background.</p>
+        </div>
+        <div class="perm-card">
+          <h3>📷 Camera &amp; Photo Library</h3>
+          <p>Used only when you take a photo for cutout stickers, import photos for daily/monthly scrapbook pages, or save exported memory cards to Photos.</p>
+        </div>
+        <div class="perm-card">
+          <h3>🔔 Notifications &amp; Live Activities</h3>
+          <p>Used to deliver local feeding interval reminders and display the countdown &amp; baby avatar on your Lock Screen and Dynamic Island.</p>
+        </div>
+        <div class="perm-card">
+          <h3>🎵 Background Audio</h3>
+          <p>Used solely for the built-in soothing Baby White Noise player (and any local audio you choose to import) so playback continues smoothly when locked.</p>
+        </div>
+      </div>
+
+      <h2>3. Third-Party Services &amp; Tracking</h2>
+      <ul>
+        <li><strong>No Ad SDKs or Cross-App Tracking:</strong> The App contains zero third-party advertising SDKs, never requests IDFA tracking permission, and never shares or sells user data to data brokers.</li>
+        <li><strong>Apple Official Frameworks:</strong> Optional sign-in uses Apple's native <code>AuthenticationServices</code> (Sign in with Apple), and in-app purchases are processed solely by Apple <code>StoreKit 2</code>.</li>
+        <li><strong>Support Inquiries:</strong> If you email support, we use your contact email and message solely to resolve your inquiry.</li>
+      </ul>
+
+      <h2>4. Children's Privacy</h2>
+      <p>Feeding Time is intended for <strong>adult parents and legal guardians</strong> to record infant care logs. It does not offer independent registration or social features for children under 14. All infant records are entered and controlled by the parent or guardian on-device.</p>
+
+      <h2>5. Data Control, Account Deletion &amp; Retention</h2>
+      <ul>
+        <li><strong>Edit or Delete Entries Anytime:</strong> You can modify or delete any log, photo sticker, or baby profile directly inside the App.</li>
+        <li><strong>In-App Account &amp; Data Deletion:</strong> Go to <strong>Settings &rarr; Account &rarr; Delete Account</strong> inside the App to immediately erase your local data and unlink your Apple sign-in credential, or submit a request via our <a href="./delete-account.html">Account Deletion page</a>.</li>
+        <li><strong>Uninstall:</strong> Deleting the App from your iPhone/iPad removes all local sandbox data immediately.</li>
+      </ul>
+
+      <h2>6. Contact Us</h2>
+      <ul>
+        <li><strong>App Name:</strong> Feeding Time (喂奶时间)</li>
+        <li><strong>Support Center:</strong> <a href="./support.html">Visit App Support</a></li>
+        <li><strong>Privacy Contact Email:</strong> <a href="mailto:wang@teslawraps.cn">wang@teslawraps.cn</a></li>
+      </ul>
+    </main>
+
+    <main class="paper-sheet" data-lang="zh">
       <div class="badge-row">
         <span class="badge">本地存储优先 · 免强制登录</span>
         <span class="badge warm">无第三方广告追踪</span>
       </div>
       <h1>《喂奶时间》隐私政策</h1>
       <div class="meta">
-        生效日期：2026年11月25日 &nbsp;|&nbsp; 最近更新：2026年11月28日
+        生效日期：2026年11月25日 &nbsp;|&nbsp; 最近更新：2026年11月30日<br/>
+        运营主体：杭州布叽传媒科技有限公司（Hangzhou Buji Media Technology Co., Ltd.）
       </div>
 
       <div class="highlight-box">
-        <strong>核心隐私承诺：</strong>「喂奶时间」（以下简称“本应用”）深知宝宝成长与家庭记录数据的高度私密性。本应用采用<strong>设备本地优先（Local-First）</strong>架构设计，您无需注册账号即可完整使用核心记录功能；仅当您主动选择使用「微信登录」或「通过 Apple 登录」开启多端云同步（用于 iOS、微信小程序及多设备间数据互通与防丢失）时，我们才会按最小必要原则处理账号标识与同步数据，绝不向第三方出售数据或用于商业广告追踪。
+        <strong>核心隐私承诺：</strong>「喂奶时间」（以下简称“本应用”）深知宝宝成长与家庭记录数据的高度私密性。本应用采用<strong>设备本地优先（Local-First）</strong>架构设计，您无需注册或登录账号即可完整使用全部核心记录、离线语音速记、拍照抠图贴纸、哄睡白噪音与月度手账功能；仅当您在设置中主动选择<strong>「通过 Apple 登录（Sign in with Apple）」</strong>时，我们才会按最小必要原则处理您的 Apple 匿名用户标识符，绝不向第三方出售数据或用于商业广告追踪。
       </div>
 
-      <h2>一、我们收集与处理的信息范围</h2>
-      <p>为了向您提供喂养睡眠时间轴记录、手账拼贴、间隔提醒及可选的多端同步功能，我们可能按如下场景处理信息：</p>
+      <h2>一、我们处理的信息范围</h2>
+      <p>为了向您提供喂养睡眠时间轴记录、手账拼贴、月度手账本及间隔提醒功能，本应用主要在您的设备本地处理以下信息：</p>
       <ul>
         <li><strong>宝宝基础档案：</strong>您自定义的宝宝小名/昵称、头像图片、性别及出生日期。</li>
-        <li><strong>日常喂养与作息记录：</strong>母乳亲喂、瓶喂奶量、睡眠起止时间、换尿布与排便情况、洗澡、玩耍、户外活动时长、体格与维生素打卡记录。</li>
-        <li><strong>辅食排敏与手账内容：</strong>辅食添加食材状态（安全 / 观察中 / 过敏）、随手拍制作的手账贴纸图片及文字备注。</li>
-        <li><strong>可选的账号登录与跨端绑定信息：</strong>当您主动选择「微信一键登录」或「通过 Apple 登录」时，我们仅获取您授权的第三方唯一账号标识（如微信开放平台 <code>UnionID</code>、Apple 匿名用户标识符及您授权展示的昵称/头像），用于实现 iOS App、微信小程序及未来安卓设备间的数据云端同步、换机恢复与会员权益互通。</li>
+        <li><strong>日常喂养与作息记录：</strong>母乳亲喂、瓶喂奶量、睡眠起止时间、换尿布与排便情况、洗澡、玩耍、户外活动时长、体格参考与维生素打卡记录。</li>
+        <li><strong>辅食排敏与手账内容：</strong>辅食添加食材状态（安全 / 观察中 / 过敏）、随手拍或从相册导入制作的手账贴纸图片、文字备注与月度手账排版。</li>
+        <li><strong>可选的 Apple ID 登录信息：</strong>当您主动选择「通过 Apple 登录」时，我们仅获取 Apple 官方提供的匿名用户标识符（以及您首次授权同意提供的昵称/邮箱）用于应用内账号识别。</li>
       </ul>
-      <p>未登录状态下，上述全部数据均直接保存在您的设备本地沙盒中；登录绑定后，您的加密同步数据仅用于您的个人账号跨端恢复与同步。</p>
+      <p>上述宝宝记录与手账照片默认均直接保存在您的设备本地沙盒中，不经您的许可不会上传至第三方服务器。</p>
 
       <h2>二、设备系统权限调用说明</h2>
       <p>本应用仅在您主动触发特定功能时按需申请系统权限，您可随时在系统「设置」中撤回授权，拒绝某项权限不会影响其他无关功能的正常使用：</p>
       <div class="perm-grid">
         <div class="perm-card">
           <h3>🎙️ 麦克风与语音识别权限</h3>
-          <p>仅在您主动按住底部「语音记奶」按钮说话时调用，用于将您的语音内容实时转换为喂养或睡眠记录文字。松开按钮即停止采集，绝不在后台静默录音。</p>
+          <p>仅在您主动按住底部语音按钮说话时调用，用于通过端侧离线语音引擎实时识别喂养或睡眠记录。松开按钮即停止采集，绝不在后台静默录音。</p>
         </div>
         <div class="perm-card">
           <h3>📷 相机与相册读写权限</h3>
-          <p>仅在您主动拍摄照片生成手账模切贴纸、更换宝宝头像，或点击「分享手账」将日签图片保存至手机系统相册时使用，不会私自扫描或上传您的相册内容。</p>
+          <p>仅在您主动拍摄照片生成手账贴纸、使用月度相册补录、更换宝宝头像，或保存导出手账长图至系统相册时使用，绝不私自扫描或上传相册。</p>
         </div>
         <div class="perm-card">
           <h3>🔔 通知与锁屏实时活动权限</h3>
-          <p>用于在设定的喂奶间隔到点时向您发送本地提醒通知，以及在锁屏界面与灵动岛（Dynamic Island）实时显示距离下次喂奶的倒计时进度。</p>
+          <p>用于在设定的喂奶间隔到点时发送本地提醒通知，以及在锁屏界面与灵动岛实时显示距离下次喂奶的倒计时与宝宝头像。</p>
         </div>
         <div class="perm-card">
-          <h3>🎵 本地音频导入与后台播放</h3>
-          <p>仅在您播放应用内置哄睡白噪音或主动选择设备中的本地音频文件时，支持锁屏与后台循环播放，不读取任何无关文件。</p>
+          <h3>🎵 本地音频与后台播放</h3>
+          <p>仅在您播放应用内置哄睡白噪音或主动导入本地音频文件时，支持锁屏与后台持续播放，不读取任何无关文件。</p>
         </div>
       </div>
 
-      <h2>三、数据共享、第三方 SDK 说明</h2>
+      <h2>三、数据共享与第三方 SDK 说明</h2>
       <ul>
-        <li><strong>零广告追踪：</strong>本应用不包含任何第三方商业广告 SDK，不请求跨应用跟踪权限（IDFA），也不会将您的使用行为共享给数据经纪商。</li>
-        <li><strong>第三方登录 SDK（按需触发）：</strong>仅在您主动点击「微信登录」或「通过 Apple 登录」时，分别调用腾讯微信开放平台 SDK（用于拉起微信授权获取 <code>UnionID</code> 以打通小程序与多端账号）或 Apple 官方 AuthenticationServices（Sign in with Apple），绝不在后台静默采集无关设备信息。</li>
-        <li><strong>客服与问题反馈：</strong>仅当您主动通过邮件或技术支持渠道联系我们反馈问题时，我们会出于解答咨询之目的处理您主动提供的联系方式与问题描述，并在问题解决后妥善保管或按您要求删除。</li>
+        <li><strong>零广告追踪：</strong>本应用不包含任何第三方商业广告 SDK，不请求跨应用跟踪权限（IDFA），也不会将您的使用行为共享给任何数据经纪商。</li>
+        <li><strong>Apple 官方框架：</strong>可选登录仅调用 Apple 官方 <code>AuthenticationServices</code>（Sign in with Apple），应用内购买与订阅仅通过 Apple 官方 <code>StoreKit 2</code> 完成结算。</li>
+        <li><strong>客服与问题反馈：</strong>仅当您主动通过邮件联系我们反馈问题时，我们会出于解答咨询之目的处理您提供的联系方式与问题描述。</li>
       </ul>
 
       <h2>四、儿童与未成年人隐私保护</h2>
-      <p>本应用是一款面向<strong>成年父母或法定监护人</strong>使用的育儿记录工具，不面向未满 14 周岁的未成年人直接提供独立注册或社交互动服务。应用内涉及婴幼儿的喂养、睡眠及成长记录均由监护人自主录入并完全掌控在本地设备中。我们严格遵循儿童个人信息保护相关法律法规及 Apple App Store 审核指南要求，绝不收集、公开或向第三方披露任何婴幼儿身份信息。</p>
+      <p>本应用是一款面向<strong>成年父母或法定监护人</strong>使用的育儿记录工具，不面向未满 14 周岁的未成年人直接提供独立注册或社交互动服务。应用内婴幼儿记录均由监护人自主录入并掌控在本地设备中，我们绝不收集、公开或向第三方披露任何婴幼儿身份信息。</p>
 
       <h2>五、您对数据的管理、账号注销与删除权利</h2>
       <ul>
         <li><strong>随时修改与删除单条记录：</strong>您可以在时间轴或手账画布中随时编辑、删除任意一条喂养、睡眠、贴纸或辅食排敏记录。</li>
-        <li><strong>应用内一键注销账号：</strong>如您已绑定微信或 Apple ID 账号，可随时前往应用内<strong>「设置 → 账号与云同步 → 注销账号」</strong>（或设置页底部「注销账号」）提交注销，确认后我们将立即永久删除您的账号标识、第三方绑定关系及全部云端与本机数据且不可恢复；已卸载应用的用户也可通过<a href="./delete-account.html">在线账号注销入口</a>提交申请。</li>
+        <li><strong>应用内一键注销账号：</strong>如您曾使用「通过 Apple 登录」，可随时前往应用内<strong>「设置 → 账号 → 注销账号」</strong>提交注销，确认后系统将立即清除本机全部数据及 Apple 登录凭证；已卸载应用的用户也可通过<a href="./delete-account.html">在线账号注销入口</a>提交申请。</li>
         <li><strong>本地清除与卸载：</strong>直接从设备卸载「喂奶时间」应用即可彻底清除设备本地沙盒中的全部数据。</li>
       </ul>
 
-      <h2>六、隐私政策的变更</h2>
-      <p>随着产品功能迭代或法律法规更新，我们可能会适时修订本隐私政策，并在本页面更新“最近更新”日期。若涉及实质性变更，我们将在应用更新说明或应用内显著位置向您提示。</p>
-
-      <h2>七、联系我们（Privacy Contact）</h2>
-      <p>如您对本《隐私政策》或数据处理方式有任何疑问、意见或建议，欢迎随时通过以下方式与我们联系，我们将在收到请求后的 15 个工作日内予以回复：</p>
+      <h2>六、联系我们（Privacy Contact）</h2>
       <ul>
-        <li><strong>应用名称：</strong>喂奶时间（Milk &amp; Nap Journal）</li>
+        <li><strong>应用名称：</strong>喂奶时间（Feeding Time）</li>
         <li><strong>在线支持中心：</strong><a href="./support.html">点击前往技术支持与问题反馈页面</a></li>
-        <li><strong>联系邮箱：</strong><a href="mailto:teslawang9@gmail.com">teslawang9@gmail.com</a></li>
+        <li><strong>联系邮箱：</strong><a href="mailto:wang@teslawraps.cn">wang@teslawraps.cn</a></li>
       </ul>
     </main>
 
     <footer>
-      &copy; 2026 喂奶时间 (Milk &amp; Nap Journal). All rights reserved. · <a href="./support.html">技术支持</a> · <a href="./terms.html">用户协议</a> · <a href="./privacy.html">隐私政策</a>
+      &copy; 2026 Feeding Time (喂奶时间). All rights reserved. · <a href="./support.html">Support</a> · <a href="./terms.html">Terms</a> · <a href="./privacy.html">Privacy</a>
     </footer>
   </div>
+  <script>
+    function setLang(l) {
+      document.documentElement.classList.toggle('is-zh', l === 'zh');
+      document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('btn-zh').classList.toggle('active', l === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', l !== 'zh');
+      try { localStorage.setItem('ft_pages_lang', l); } catch (e) {}
+    }
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang');
+      var saved = null;
+      try { saved = localStorage.getItem('ft_pages_lang'); } catch (e) {}
+      var navZh = (navigator.language || '').toLowerCase().startsWith('zh');
+      setLang(q === 'zh' || q === 'en' ? q : (saved || (navZh ? 'zh' : 'en')));
+    })();
+  </script>
 </body>
 </html>
